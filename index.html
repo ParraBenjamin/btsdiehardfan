@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <title>BTS Birthday Story 💜</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Poppins, sans-serif;
+            background: #120018;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* 🌌 PURPLE PARTICLES */
+        canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+        }
+
+        /* STORY SCENES */
+        .scene {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            color: white;
+            z-index: 2;
+            padding: 20px;
+            transition: 0.8s;
+        }
+
+        /* CARD STYLE */
+        .card {
+            width: 90%;
+            max-width: 360px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            padding: 25px;
+            border-radius: 20px;
+            animation: fade 0.8s ease;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: scale(.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* 🎁 GIFT */
+        .gift {
+            width: 120px;
+            display: block;
+            margin: 10px auto;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* CONFETTI */
+        .confetti {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            top: 0;
+            animation: fall 3s linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* KISS TRAIL */
+        .kiss {
+            position: fixed;
+            pointer-events: none;
+            font-size: 18px;
+            animation: kissfade 1s linear forwards;
+        }
+
+        @keyframes kissfade {
+            to {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+        }
+
+        /* HIDDEN */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 🎵 MUSIC -->
+    <audio id="music" loop preload="auto">
+        <source src="./springdayeditbts.MP3" type="audio/mp3">
+    </audio>
+
+    <!-- 🌌 PARTICLES -->
+    <canvas id="bg"></canvas>
+
+    <!-- SCENE 1 -->
+    <div class="scene" id="s1">
+        <div class="card">
+            <h1>💜 BTS Birthday Story</h1>
+            <p>Tap anywhere to begin</p>
+        </div>
+    </div>
+
+    <!-- SCENE 2 -->
+    <div class="scene hidden" id="s2">
+        <div class="card">
+            <h2>🎁 Your Gift is Here</h2>
+            <img class="gift" src="jungkook-birthday.gif">
+            <p>Tap the gift</p>
+        </div>
+    </div>
+
+    <!-- SCENE 3 -->
+    <div class="scene hidden" id="s3">
+        <div class="card">
+            <h2>💌 From Jungkook</h2>
+
+            <p>Opening message...</p>
+
+            <!-- 💜 JUNGKOOK FLYING KISS GIF (PUT HERE) -->
+            <img src="./jungkook-kiss.gif" style="
+                width: 220px;
+                margin-top: 15px;
+                border-radius: 15px;
+                display: block;
+                margin-left: auto;
+                margin-right: auto;
+            ">
+
+        </div>
+    </div>
+
+    <!-- SCENE 4 -->
+    <div class="scene hidden" id="s4">
+        <div class="card">
+
+            <h2>🐰 Happy Birthday</h2>
+
+            <p id="text"></p>
+
+            <!-- 💜 JUNGKOOK CUTE GIF (PLACE HERE) -->
+            <img src="./smilejk.gif" style="
+                    width: 220px;
+                    margin-top: 15px;
+                    border-radius: 15px;
+                    display: block;
+                    margin-left: auto;
+                    margin-right: auto;
+                " alt="Jungkook cute gif">
+
+            <p style="margin-top:10px;opacity:0.7">
+                — Jeon Jungkook 💜
+            </p>
+
+        </div>
+    </div>
+
+    <script>
+
+        /* =====================
+           STORY FLOW (TAP SYSTEM)
+        ===================== */
+        let step = 0;
+
+        document.body.addEventListener("click", next);
+        document.getElementById("s2").addEventListener("click", openGift);
+
+        function next() {
+            if (step === 0) {
+                document.getElementById("s1").classList.add("hidden");
+                document.getElementById("s2").classList.remove("hidden");
+
+                cinematicZoom();
+            }
+            step++;
+        }
+
+        /* 🎁 GIFT OPEN */
+        function openGift() {
+
+            document.getElementById("s2").classList.add("hidden");
+            document.getElementById("s3").classList.remove("hidden");
+
+            launchConfetti();
+            playMusic();
+
+            setTimeout(() => {
+                document.getElementById("s3").classList.add("hidden");
+                document.getElementById("s4").classList.remove("hidden");
+                typeWriter();
+                launchConfetti(); // second burst on page 2
+            }, 2000);
+        }
+
+        /* 🎬 CINEMATIC ZOOM */
+        function cinematicZoom() {
+            document.body.style.transform = "scale(1.05)";
+            setTimeout(() => document.body.style.transform = "scale(1)", 500);
+        }
+
+        /* 🎵 MUSIC FADE IN */
+        function playMusic() {
+            const m = document.getElementById("music");
+            m.volume = 0;
+            m.play();
+
+            let v = 0;
+            let fade = setInterval(() => {
+                if (v < 0.6) {
+                    v += 0.05;
+                    m.volume = v;
+                } else clearInterval(fade);
+            }, 200);
+        }
+
+        /* 🎆 CONFETTI */
+        function launchConfetti() {
+            for (let i = 0; i < 80; i++) {
+                let c = document.createElement("div");
+                c.className = "confetti";
+                c.style.left = Math.random() * 100 + "vw";
+                c.style.background = ["#fff", "#c084fc", "#a855f7", "#f472b6"][Math.floor(Math.random() * 4)];
+                c.style.animationDuration = (Math.random() * 2 + 2) + "s";
+                document.body.appendChild(c);
+                setTimeout(() => c.remove(), 3000);
+            }
+        }
+
+        /* ✍️ TYPEWRITER */
+        const msg =
+            `Happy Birthday 💜
+
+Even if we are far apart,
+I hope your heart is always warm.
+
+Keep smiling,
+keep dreaming.
+
+Borahae forever 🐰💜`;
+
+        let i = 0;
+
+        function typeWriter() {
+            const el = document.getElementById("text");
+
+            function typing() {
+                if (i < msg.length) {
+                    el.innerHTML += msg[i];
+                    i++;
+                    setTimeout(typing, 35);
+                }
+            }
+
+            typing();
+        }
+
+        /* 💜 PURPLE PARTICLES */
+        const canvas = document.getElementById("bg");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+
+        for (let i = 0; i < 70; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 3,
+                d: Math.random() * 1
+            });
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#b56cff";
+
+            particles.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+
+                p.y += p.d;
+                if (p.y > canvas.height) {
+                    p.y = 0;
+                    p.x = Math.random() * canvas.width;
+                }
+            });
+
+            requestAnimationFrame(draw);
+        }
+        draw();
+
+        /* 🐰 KISS TRAIL (TOUCH ONLY) */
+        document.addEventListener("touchmove", e => {
+            let x = e.touches[0].clientX;
+            let y = e.touches[0].clientY;
+
+            let kiss = document.createElement("div");
+            kiss.className = "kiss";
+            kiss.innerHTML = "😘🐰💜";
+
+            kiss.style.left = x + "px";
+            kiss.style.top = y + "px";
+
+            document.body.appendChild(kiss);
+            setTimeout(() => kiss.remove(), 1000);
+        });
+
+    </script>
+
+</body>
+
+</html>
